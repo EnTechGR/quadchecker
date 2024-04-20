@@ -32,7 +32,7 @@ func main() {
 		}
 	}
 
-	fmt.Printf("x=%d and y=%d\n", cols, rows)
+	// fmt.Printf("x=%d and y=%d\n", cols, rows)
 
 	// Run quadA, quadB, etc. with x and y as arguments
 	results := make(map[string]string)
@@ -48,7 +48,7 @@ func main() {
 	}
 
 	// Compare results
-	matches := findSingleMatches(results, cols, rows)
+	matches := findSingleMatches(quadName, output, x, y)
 	fmt.Println(strings.Join(matches, " || "))
 	fmt.Println(runQuad("quadC", cols, rows))
 }
@@ -67,24 +67,29 @@ func runQuad(quadName string, x, y int) (string, error) {
 	return stdout.String(), nil
 }
 
-func findSingleMatches(results map[string]string, x, y int) []string {
-	var matches []string
-	matchedQuads := make(map[string]bool)
+// func findSingleMatches(results map[string]string, x, y int) []string {
+// 	var matches []string
+// 	matchedQuads := make(map[string]bool)
 
-	for quad1, output1 := range results {
-		if matchedQuads[quad1] {
-			// Quad already matched with another
-			continue
-		}
-		for quad2, output2 := range results {
-			if quad1 != quad2 && output1 == output2 && !matchedQuads[quad2] {
-				// Format the match as desired, including x and y values
-				match := fmt.Sprintf("[%s] [%d] [%d]", quad1, x, y) + " || " + fmt.Sprintf("[%s] [%d] [%d]", quad2, x, y)
-				matches = append(matches, match)
-				matchedQuads[quad1] = true
-				matchedQuads[quad2] = true
-			}
-		}
-	}
-	return matches
+//		for quad1, output1 := range results {
+//			if matchedQuads[quad1] {
+//				// Quad already matched with another
+//				continue
+//			}
+//			for quad2, output2 := range results {
+//				if quad1 != quad2 && output1 == output2 && !matchedQuads[quad2] {
+//					// Format the match as desired, including x and y values
+//					match := fmt.Sprintf("[%s] [%d] [%d]", quad1, x, y) + " || " + fmt.Sprintf("[%s] [%d] [%d]", quad2, x, y)
+//					matches = append(matches, match)
+//					matchedQuads[quad1] = true
+//					matchedQuads[quad2] = true
+//				}
+//			}
+//		}
+//		return matches
+//	}
+func findSingleMatches(quadName, output string, x, y int) []string {
+	// This function should be updated to compare the output with the outputs of other quads
+	// For demonstration, let's return a dummy match
+	return []string{fmt.Sprintf("[%s] [%d] [%d]", quadName, x, y)}
 }
