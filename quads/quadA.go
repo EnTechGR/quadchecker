@@ -7,6 +7,10 @@ import (
 )
 
 func QuadA(x, y int) {
+	if x <= 0 || y <= 0 {
+		fmt.Println("Both x and y must be greater than zero")
+		return
+	}
 	for x > 0 && y > 0 {
 		for i := 0; i < y; i++ {
 			for j := 0; j < x; j++ {
