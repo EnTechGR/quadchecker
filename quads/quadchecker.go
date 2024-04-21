@@ -31,8 +31,6 @@ func main() {
 		}
 	}
 
-	// fmt.Printf("x=%d and y=%d\n", cols, rows)
-
 	// Execute quads and capture their outputs
 	quads := []string{"quadA", "quadB", "quadC", "quadD", "quadE"}
 	quadOutputs := make(map[string]string)
@@ -49,6 +47,7 @@ func main() {
 	fmt.Println(findMatches(pipedInputStr, quadOutputs, cols, rows))
 }
 
+// function for finding the matches
 func findMatches(pipedInput string, quadOutputs map[string]string, x, y int) string {
 	var matches []string
 	found := false

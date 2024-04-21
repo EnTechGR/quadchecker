@@ -14,14 +14,11 @@ func main() {
 	// Define command-line flag
 	runDefault := flag.Bool("default", false, "Run default behavior (pipe input to quadchecker)")
 	flag.Parse()
-
+	// run default for files initialization
 	if *runDefault {
 		runDefaultBehavior()
-	} else {
-		// Perform some other action
-		// fmt.Println("Executing some other action...")
 	}
-
+	// executing main with no arguments
 	pipedInput, err := io.ReadAll(os.Stdin)
 	if err != nil {
 		fmt.Printf("Error reading piped input: %v\n", err)
@@ -40,6 +37,7 @@ func main() {
 	fmt.Println(string(output))
 }
 
+// default option for making executable files
 func runDefaultBehavior() {
 	sourceFolder := "./quads"
 	destinationFolder := "./"
