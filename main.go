@@ -1,65 +1,78 @@
 package main
 
 import (
+	"flag"
 	"fmt"
+	"io"
 	"os"
-	"sort"
+	"os/exec"
+	"path/filepath"
 	"strings"
 )
 
-func isQuad(a, b, c int) string {
-	if a == b && b == c {
-		return "A"
-	} else if a == b || b == c || a == c {
-		return "B"
-	} else if a+b <= c || b+c <= a || a+c <= b {
-		return "C"
+func main() {
+	// Define command-line flag
+	runDefault := flag.Bool("default", false, "Run default behavior (pipe input to quadchecker)")
+	flag.Parse()
+
+	if *runDefault {
+		runDefaultBehavior()
 	} else {
-		return "D"
-	}
-}
-
-func quadchecker(args []string) {
-	quads := make(map[string][]string)
-
-	for _, arg := range args {
-		file, err := os.Open(arg)
-		if err != nil {
-			fmt.Println("Not a quad function")
-			return
-		}
-		defer file.Close()
-
-		var a, b, c int
-		_, err = fmt.Fscanf(file, "%d %d %d", &a, &b, &c)
-		if err != nil {
-			fmt.Println("Not a quad function")
-			return
-		}
-
-		quadType := isQuad(a, b, c)
-		quads[quadType] = append(quads[quadType], fmt.Sprintf("[%s] %d %d %d", arg, a, b, c))
+		// Perform some other action
+		// fmt.Println("Executing some other action...")
 	}
 
-	if len(quads) == 0 {
-		fmt.Println("Not a quad function")
+	pipedInput, err := io.ReadAll(os.Stdin)
+	if err != nil {
+		fmt.Printf("Error reading piped input: %v\n", err)
 		return
 	}
 
-	var keys []string
-	for key := range quads {
-		keys = append(keys, key)
-	}
-	sort.Strings(keys)
+	// Call quadchecker with piped input
+	cmd := exec.Command("./quadchecker")
+	cmd.Stdin = strings.NewReader(string(pipedInput))
 
-	var output []string
-	for _, key := range keys {
-		output = append(output, quads[key]...)
+	output, err := cmd.Output()
+	if err != nil {
+		fmt.Printf("Error running quadchecker: %v\n", err)
+		return
 	}
-
-	fmt.Println(strings.Join(output, " || "))
+	fmt.Println(string(output))
 }
 
-func main() {
-	quadchecker(os.Args[1:])
+func runDefaultBehavior() {
+	sourceFolder := "./quads"
+	destinationFolder := "./"
+
+	// Get list of .go files in source folder
+	goFiles, err := filepath.Glob(filepath.Join(sourceFolder, "*.go"))
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	// Create destination folder if it doesn't exist
+	if err := os.MkdirAll(destinationFolder, 0o755); err != nil {
+		fmt.Println("Error creating destination folder:", err)
+		return
+	}
+
+	// Build each .go file as an executable in the destination folder
+	for _, goFile := range goFiles {
+		// Extract file name without extension
+		fileName := strings.TrimSuffix(filepath.Base(goFile), ".go")
+
+		// Build command to compile the Go file
+		cmd := exec.Command("go", "build", "-o", filepath.Join(destinationFolder, fileName), goFile)
+		cmd.Stdout = os.Stdout
+		cmd.Stderr = os.Stderr
+
+		// Execute the command
+		if err := cmd.Run(); err != nil {
+			fmt.Printf("Error building %s: %v\n", fileName, err)
+		} else {
+			fmt.Printf("%s built successfully\n", fileName)
+		}
+	}
+	os.Exit(0)
 }
