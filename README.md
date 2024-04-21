@@ -34,9 +34,9 @@ go run main.go -default
 
 ## Development
 
-##### -mkouvara :bust_in_silhouette:
-##### -cm
-##### -sgiorgis
+##### :bust_in_silhouette: mkouvara 
+##### :bust_in_silhouette: cm
+##### :bust_in_silhouette: sgiorgis
 ##
 ## License
 
