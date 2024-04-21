@@ -34,7 +34,7 @@ go run main.go -default
 
 ## Development
 
-##### -mkouvara
+##### -mkouvara :bust_in_silhouette:
 ##### -cm
 ##### -sgiorgis
 ##
